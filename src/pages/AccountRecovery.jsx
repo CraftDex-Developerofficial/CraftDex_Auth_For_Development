@@ -134,9 +134,12 @@ function AccountRecovery(){
                         <p className="text-[#94A3B8]">
 
                             Remember your password?{" "}
-                            <Link to="/login" className="text-[#3B82F6] hover:underline">
-                            Login
-                            </Link>
+                            <a
+                            href={`${import.meta.env.VITE_PRODUCTION_URL}/login`}
+                            className="font-medium text-blue-400 transition hover:text-blue-300"
+                            >
+                            Sign In
+                            </a>  
 
                         </p>
 

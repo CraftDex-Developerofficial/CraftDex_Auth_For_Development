@@ -67,7 +67,7 @@ function UpdatePassword(){
                 open: true,
                 type: "success",
                 title: "Password Updated",
-                message: "Your password has been updated successfully.",
+                message: "Your password has been updated successfully. You can now close this tab.",
             });
 
         } catch (err) {
@@ -170,10 +170,6 @@ function UpdatePassword(){
                         ...prev,
                         open: false,
                     }));
-
-                    if (modal.type === "success") {
-                        window.location.href = import.meta.env.VITE_PRODUCTION_URL;
-                    }
                 }}
             />
         </div>

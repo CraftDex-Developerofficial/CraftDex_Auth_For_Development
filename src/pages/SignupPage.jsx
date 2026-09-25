@@ -98,17 +98,16 @@ function SignupPage(){
                   title: "Sign Up Failed",
                   message: error.message,
                   buttonText: "OK",
-onButtonClick: () => {
-  console.log("clearing");
-  setName("");
-  setEmail("");
-  setPassword("");
+                  onButtonClick: () => {
+                    setName("");
+                    setEmail("");
+                    setPassword("");
 
-  setModal((prev) => ({
-    ...prev,
-    open: false,
-  }));
-},
+                    setModal((prev) => ({
+                      ...prev,
+                      open: false,
+                    }));
+                  },
                   autoCloseSeconds: 3,
               });
               return;
@@ -130,6 +129,7 @@ onButtonClick: () => {
                       ...prev,
                       open: false,
                     }));
+                    window.close();
                   },
                   autoCloseSeconds: 3,
               });
@@ -445,12 +445,12 @@ onButtonClick: () => {
           {/* Footer */}
           <p className="mt-8 text-center text-sm text-slate-400">
             Already have an account?{" "}
-            <Link
-              to="/login"
+            <a
+              href={`${import.meta.env.VITE_PRODUCTION_URL}/login`}
               className="font-medium text-blue-400 transition hover:text-blue-300"
             >
               Sign In
-            </Link>
+            </a>
           </p>
 
         </div>
