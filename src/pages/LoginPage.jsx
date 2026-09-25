@@ -10,6 +10,12 @@ import NotificationModal from '../components/NotificationModal'
 
 function LoginPage(){
 
+                    console.log("PRODUCTION URL:", import.meta.env.VITE_PRODUCTION_URL);
+                    console.log(
+                    "REDIRECT TO:",
+                    `${import.meta.env.VITE_PRODUCTION_URL}/services`
+                    );
+
     // ===================================================================================================================
 
     const [modal, setModal] = useState({
@@ -115,9 +121,9 @@ function LoginPage(){
                     setEmail("");
                     setPassword("");
 
-                    window.location.href = `${import.meta.env.VITE_PRODUCTION_URL}/services`;
-                },
-                autoCloseSeconds: 3,
+                    window.location.href =
+                        `${import.meta.env.VITE_PRODUCTION_URL}`;
+                }
             });
 
         } catch (err) {
