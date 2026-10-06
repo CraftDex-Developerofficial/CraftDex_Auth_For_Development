@@ -11,8 +11,6 @@ import NotificationModal from '../components/NotificationModal'
 const redirectUri =
     new URLSearchParams(window.location.search).get("redirect_uri");
 
-console.log(redirectUri);
-
 function SignupPage(){
 
   // ===================================================================================================================
