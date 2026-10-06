@@ -135,7 +135,7 @@ function AccountRecovery(){
 
                             Remember your password?{" "}
                             <a
-                            href={`${import.meta.env.VITE_PRODUCTION_URL}/login`}
+                            href='/login'
                             className="font-medium text-blue-400 transition hover:text-blue-300"
                             >
                             Sign In

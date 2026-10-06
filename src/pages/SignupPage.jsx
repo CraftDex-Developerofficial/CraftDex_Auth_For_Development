@@ -8,6 +8,11 @@ import { Link } from "react-router-dom";
 // Component
 import NotificationModal from '../components/NotificationModal'
 
+const redirectUri =
+    new URLSearchParams(window.location.search).get("redirect_uri");
+
+console.log(redirectUri);
+
 function SignupPage(){
 
   // ===================================================================================================================
@@ -88,6 +93,8 @@ function SignupPage(){
                   data: {
                       name,
                   },
+                  emailRedirectTo:
+                      "http://localhost:5174/auth/verify-callback",
               },
           });
 
@@ -99,7 +106,7 @@ function SignupPage(){
                   message: error.message,
                   buttonText: "OK",
                   onButtonClick: () => {
-                    setName("");
+                    setName("")
                     setEmail("");
                     setPassword("");
 
@@ -107,6 +114,7 @@ function SignupPage(){
                       ...prev,
                       open: false,
                     }));
+                    window.close();
                   },
                   autoCloseSeconds: 3,
               });
@@ -146,7 +154,7 @@ function SignupPage(){
                   setName("")
                   setEmail("");
                   setPassword("");
-                  window.location.href = `${import.meta.env.VITE_PRODUCTION_URL}/services`;
+                  window.location.href = redirectUri || `${import.meta.env.VITE_PRODUCTION_URL}/services`;
               },
               autoCloseSeconds: 3,
           });
@@ -189,7 +197,7 @@ function SignupPage(){
           const { error } = await supabase.auth.signInWithOAuth({
               provider: "google",
               options: {
-                  redirectTo: window.location.origin,
+                  redirectTo: `${redirectUri}/auth/callback`,
               },
           });
 
@@ -446,7 +454,7 @@ function SignupPage(){
           <p className="mt-8 text-center text-sm text-slate-400">
             Already have an account?{" "}
             <a
-              href={`${import.meta.env.VITE_PRODUCTION_URL}/login`}
+              href='/login'
               className="font-medium text-blue-400 transition hover:text-blue-300"
             >
               Sign In

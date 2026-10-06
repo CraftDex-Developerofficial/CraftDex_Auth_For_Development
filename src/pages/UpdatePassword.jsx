@@ -148,7 +148,7 @@ function UpdatePassword(){
 
                     <div className="mt-6 text-center">
                         <a
-                            href={`${import.meta.env.VITE_PRODUCTION_AUTH_URL}/login`}
+                            href='/login'
                             className="text-[#3B82F6] hover:underline"
                         >
                             Back to Login
